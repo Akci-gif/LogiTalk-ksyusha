@@ -1,0 +1,20 @@
+from customtkinter import *
+from PIL import image
+
+#set_default_color_theme("theme.json")
+
+
+class AuthWindow(CTk):
+    def __init__(self):
+        super().__init__()
+        self.geometry("700x400")
+        self.title("Вхід")
+        self.resizable(True, False)
+        self.name = ""
+
+        self.left_frame = CTkFrame(self)
+        self.left_frame.pack(side="left", fill="both")
+
+        img_ctk = CTkImage(light_image=Image.open("bg.png"), size=(450, 400))
+        self.img_label = CTkLabel(self.left_frame, text="Welcome", image=img_ctk, font=("Helvetica", 50, "bold"))
+        self.img_label.pack()
